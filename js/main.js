@@ -123,8 +123,13 @@ function initListingFilters() {
 
     const sortMode = sortSelect?.value || "featured";
     const sorted = [...matchingCards].sort((a, b) => {
-      if (sortMode === "price-low") return Number(a.dataset.price) - Number(b.dataset.price);
-      if (sortMode === "price-high") return Number(b.dataset.price) - Number(a.dataset.price);
+      if (sortMode === "price-low" || sortMode === "price-high") {
+        const aIsRent = a.dataset.rent === "true";
+        const bIsRent = b.dataset.rent === "true";
+        if (aIsRent !== bIsRent) return Number(aIsRent) - Number(bIsRent);
+        const priceDifference = Number(a.dataset.price) - Number(b.dataset.price);
+        return sortMode === "price-low" ? priceDifference : -priceDifference;
+      }
       if (sortMode === "size-high") return Number(b.dataset.size) - Number(a.dataset.size);
       return cards.indexOf(a) - cards.indexOf(b);
     });
@@ -135,7 +140,27 @@ function initListingFilters() {
     if (emptyState) emptyState.hidden = matchingCards.length !== 0;
   }
 
+  const minPriceInput = document.querySelector("#min-price");
+  const maxPriceInput = document.querySelector("#max-price");
+
+  function validatePriceRange() {
+    if (!minPriceInput || !maxPriceInput) return true;
+    const minValue = minPriceInput.value === "" ? null : Number(minPriceInput.value);
+    const maxValue = maxPriceInput.value === "" ? null : Number(maxPriceInput.value);
+    const invalidRange = minValue !== null && maxValue !== null && minValue > maxValue;
+    maxPriceInput.setCustomValidity(invalidRange ? "Maximum price must be greater than or equal to minimum price." : "");
+    return !invalidRange;
+  }
+
+  minPriceInput?.addEventListener("input", validatePriceRange);
+  maxPriceInput?.addEventListener("input", validatePriceRange);
+
   form.addEventListener("submit", (event) => {
+    if (!validatePriceRange()) {
+      event.preventDefault();
+      maxPriceInput?.reportValidity();
+      return;
+    }
     event.preventDefault();
     renderListings();
     closeFilterDrawer();
@@ -145,6 +170,7 @@ function initListingFilters() {
 
   function resetFilters() {
     form.reset();
+    validatePriceRange();
     renderListings();
   }
 
@@ -181,17 +207,28 @@ function initFilterDrawer() {
   if (!openButton || !panel) return;
 
   let lastFocusedElement = null;
+  let backdrop = null;
 
   function openDrawer() {
     lastFocusedElement = document.activeElement;
     panel.classList.add("open");
     openButton.setAttribute("aria-expanded", "true");
+    document.body.classList.add("filter-open");
+    backdrop = document.createElement("button");
+    backdrop.type = "button";
+    backdrop.className = "filter-backdrop";
+    backdrop.setAttribute("aria-label", "Close property filters");
+    backdrop.addEventListener("click", () => closeFilterDrawer());
+    document.body.appendChild(backdrop);
     closeButton?.focus();
   }
 
   closeFilterDrawer = function closeDrawer({ restoreFocus = true } = {}) {
     panel.classList.remove("open");
     openButton.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("filter-open");
+    backdrop?.remove();
+    backdrop = null;
     if (restoreFocus) (lastFocusedElement || openButton)?.focus();
     lastFocusedElement = null;
   };
