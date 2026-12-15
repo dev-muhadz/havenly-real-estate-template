@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse and filter property listings with Havenly.">
-  <title>Listings | Havenly</title>
+  <meta name="description" content="Browse the Havenly sample property directory and explore location, property type, price and bedroom filters.">
+  <title>Property Listings | Havenly</title>
+  <meta name="theme-color" content="#f7f7f3">
+  <link rel="canonical" href="https://dev-muhadz.github.io/havenly-real-estate-template/listings.html">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Havenly">
+  <meta property="og:title" content="Property Listings | Havenly">
+  <meta property="og:description" content="Browse the Havenly sample property directory and explore location, property type, price and bedroom filters.">
+  <meta property="og:url" content="https://dev-muhadz.github.io/havenly-real-estate-template/listings.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Property Listings | Havenly">
+  <meta name="twitter:description" content="Browse the Havenly sample property directory and explore location, property type, price and bedroom filters.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -29,8 +42,8 @@
     <section class="section listings-section">
       <div class="container">
         <div class="listings-toolbar">
-          <div><span class="eyebrow">Available now</span><h2><span id="result-count">6</span> properties found</h2></div>
-          <label class="sort-control">Sort by <select id="sort-select"><option value="featured">Featured</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option><option value="size-high">Largest first</option></select></label>
+          <div><span class="eyebrow">Available now</span><h2><span id="result-count" aria-live="polite" aria-atomic="true">6</span> properties found</h2></div>
+          <label class="sort-control">Sort by <select id="sort-select"><option value="featured">Featured</option><option value="price-low">Price: Low to high (sale/rent grouped)</option><option value="price-high">Price: High to low (sale/rent grouped)</option><option value="size-high">Largest first</option></select></label>
         </div>
 
         <p class="demo-content-note listings-demo-note">Sample property listings are for demonstration. Replace them with verified listings before publishing.</p>
@@ -45,7 +58,7 @@
             <div class="filter-header"><div><span class="eyebrow">Refine</span><h2>Search filters</h2></div><button class="filter-close" type="button" aria-label="Close filters">×</button></div>
 
             <form id="filters-form">
-              <div class="filter-group"><label for="filter-city">City or neighborhood</label><input id="filter-city" name="city" type="search" list="city-options" placeholder="Enter a city or neighborhood" autocomplete="off"><datalist id="city-options"><option value="Austin"><option value="Denver"><option value="Chicago"><option value="Miami"><option value="Seattle"></datalist></div>
+              <div class="filter-group"><label for="filter-city">City or neighborhood</label><input id="filter-city" name="city" type="search" list="city-options" placeholder="Enter a city or neighborhood" autocomplete="off"><datalist id="city-options"><option value="Austin"><option value="Denver"><option value="Chicago"><option value="Miami"><option value="Seattle"><option value="Westlake"><option value="Hilltop"><option value="River North"><option value="Coral Gables"><option value="Queen Anne"><option value="East Austin"></datalist></div>
 
               <fieldset class="filter-group"><legend>Property type</legend><label class="check-row"><input type="radio" name="type" value=""><span>Any type</span></label><label class="check-row"><input type="radio" name="type" value="Apartment"><span>Apartment</span></label><label class="check-row"><input type="radio" name="type" value="House"><span>House</span></label><label class="check-row"><input type="radio" name="type" value="Villa"><span>Villa</span></label><label class="check-row"><input type="radio" name="type" value="Condo"><span>Condo</span></label></fieldset>
 
