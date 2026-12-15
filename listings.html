@@ -33,6 +33,8 @@
           <label class="sort-control">Sort by <select id="sort-select"><option value="featured">Featured</option><option value="price-low">Price: Low to high</option><option value="price-high">Price: High to low</option><option value="size-high">Largest first</option></select></label>
         </div>
 
+        <p class="demo-content-note listings-demo-note">Sample property listings are for demonstration. Replace them with verified listings before publishing.</p>
+
         <div class="listings-layout">
           <!-- ================================================
                Filter Sidebar
@@ -43,7 +45,7 @@
             <div class="filter-header"><div><span class="eyebrow">Refine</span><h2>Search filters</h2></div><button class="filter-close" type="button" aria-label="Close filters">×</button></div>
 
             <form id="filters-form">
-              <div class="filter-group"><label for="filter-city">City</label><select id="filter-city" name="city"><option value="">All cities</option><option value="Austin">Austin</option><option value="Denver">Denver</option><option value="Chicago">Chicago</option><option value="Miami">Miami</option><option value="Seattle">Seattle</option></select></div>
+              <div class="filter-group"><label for="filter-city">City or neighborhood</label><input id="filter-city" name="city" type="search" list="city-options" placeholder="Enter a city or neighborhood" autocomplete="off"><datalist id="city-options"><option value="Austin"><option value="Denver"><option value="Chicago"><option value="Miami"><option value="Seattle"></datalist></div>
 
               <fieldset class="filter-group"><legend>Property type</legend><label class="check-row"><input type="radio" name="type" value=""><span>Any type</span></label><label class="check-row"><input type="radio" name="type" value="Apartment"><span>Apartment</span></label><label class="check-row"><input type="radio" name="type" value="House"><span>House</span></label><label class="check-row"><input type="radio" name="type" value="Villa"><span>Villa</span></label><label class="check-row"><input type="radio" name="type" value="Condo"><span>Condo</span></label></fieldset>
 
@@ -99,7 +101,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">H</span><span>Havenly</span></a><p>A clean, modern starting point for real estate marketplaces and property directories.</p></div><div><h2>Explore</h2><a href="listings.html">All listings</a><a href="property-single.html">Featured property</a></div><div><h2>Company</h2><a href="#">About us</a><a href="#">Contact</a></div><div><h2>Template</h2><a href="README.md">Documentation</a><a href="#">Privacy</a></div></div><div class="container footer-bottom"><span>© 2026 Havenly Template</span><span>Built with HTML · CSS · Vanilla JS</span></div></footer>
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark">H</span><span>Havenly</span></a><p>A clean, modern starting point for real estate marketplaces and property directories.</p></div><div><h2>Explore</h2><a href="listings.html">All listings</a><a href="property-single.html">Featured property</a></div><div><h2>Company</h2><span class="footer-link-placeholder">About us</span><span class="footer-link-placeholder">Contact</span></div><div><h2>Template</h2><a href="README.md">Documentation</a><span class="footer-link-placeholder">Privacy policy</span></div></div><div class="container footer-bottom"><span>© 2026 Havenly Template</span><span>Built with HTML · CSS · Vanilla JS</span></div></footer>
   <script src="js/main.js" defer></script>
 </body>
 </html>
