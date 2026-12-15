@@ -54,7 +54,7 @@
                Values are read by js/main.js and compared with
                data-* attributes on each listing card.
                ================================================ -->
-          <aside class="filter-panel" aria-label="Property filters">
+          <aside class="filter-panel" id="filter-panel" aria-label="Property filters">
             <div class="filter-header"><div><span class="eyebrow">Refine</span><h2>Search filters</h2></div><button class="filter-close" type="button" aria-label="Close filters">×</button></div>
 
             <form id="filters-form">
@@ -73,7 +73,7 @@
           </aside>
 
           <div class="listings-content">
-            <button class="mobile-filter-button button button-dark" type="button" id="open-filters">☰ Filters</button>
+            <button class="mobile-filter-button button button-dark" type="button" id="open-filters" aria-controls="filter-panel" aria-expanded="false">☰ Filters</button>
             <div class="property-grid property-grid-list" id="listing-grid" aria-live="polite">
               <!-- Listing cards are intentionally static mock data. JavaScript reads their data-* values. -->
               <article class="property-card listing-card" data-city="Austin" data-type="House" data-price="485000" data-rooms="3" data-size="2140">
