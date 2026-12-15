@@ -48,6 +48,13 @@ function initMobileNavigation() {
     link.addEventListener("click", () => closeNavigation({ restoreFocus: false }));
   });
 
+  // Close the mobile menu when the user taps anywhere outside the header menu.
+  document.addEventListener("pointerdown", (event) => {
+    if (!nav.classList.contains("open")) return;
+    if (nav.contains(event.target) || toggle.contains(event.target)) return;
+    closeNavigation({ restoreFocus: false });
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) closeNavigation();
   });
