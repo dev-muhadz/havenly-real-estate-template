@@ -74,7 +74,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-body.modal-open { overflow: hidden; }
+body.modal-open, body.filter-open { overflow: hidden; }
 img { display: block; width: 100%; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
@@ -227,6 +227,8 @@ label, legend { font-size: 0.78rem; font-weight: 800; }
 .listings-layout { position: relative; display: grid; gap: 1.5rem; }
 .filter-panel { position: fixed; z-index: 80; inset: 0 auto 0 0; width: min(88vw, 360px); overflow-y: auto; transform: translateX(-105%); padding: 1.25rem; background: var(--color-white); box-shadow: var(--shadow-soft); transition: transform 220ms ease; }
 .filter-panel.open { transform: translateX(0); }
+.filter-backdrop { position: fixed; z-index: 79; inset: 0; border: 0; background: rgba(15, 22, 19, 0.48); cursor: default; }
+.filter-backdrop:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -4px; }
 .filter-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; }
 .filter-header h2 { margin: 0; font-size: 1.8rem; }
 .filter-close { border: 0; background: transparent; font-size: 1.8rem; }
