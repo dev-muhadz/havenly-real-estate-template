@@ -89,7 +89,7 @@ function initListingFilters() {
     const selectedRooms = form.querySelector('input[name="rooms"]:checked');
 
     return {
-      city: document.querySelector("#filter-city")?.value || "",
+      city: (document.querySelector("#filter-city")?.value || "").trim().toLocaleLowerCase(),
       type: selectedType?.value || "",
       rooms: Number(selectedRooms?.value || 0),
       minPrice: Number(document.querySelector("#min-price")?.value || 0),
@@ -102,7 +102,9 @@ function initListingFilters() {
     const price = Number(data.price || 0);
     const rooms = Number(data.rooms || 0);
 
-    const matchesCity = !filters.city || data.city === filters.city;
+    const locationText = card.querySelector(".property-location")?.textContent.toLocaleLowerCase() || "";
+    const cardCity = (data.city || "").toLocaleLowerCase();
+    const matchesCity = !filters.city || cardCity.includes(filters.city) || locationText.includes(filters.city);
     const matchesType = !filters.type || data.type === filters.type;
     const matchesRooms = !filters.rooms || rooms >= filters.rooms;
     const matchesMin = !filters.minPrice || price >= filters.minPrice;
@@ -251,7 +253,7 @@ function initGallery() {
     thumbnails.forEach((thumb, thumbIndex) => {
       const active = thumbIndex === currentIndex;
       thumb.classList.toggle("active", active);
-      thumb.setAttribute("aria-current", active ? "true" : "false");
+      thumb.setAttribute("aria-pressed", String(active));
     });
 
     if (count) count.textContent = `${currentIndex + 1} / ${thumbnails.length}`;
