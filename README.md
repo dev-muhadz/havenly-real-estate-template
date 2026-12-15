@@ -15,7 +15,7 @@ Havenly is a lightweight, commercial-marketplace-style real estate template buil
 - Responsive mobile navigation.
 - Interactive save/favourite buttons.
 - Property filtering by city, type, minimum price, maximum price, and bedrooms.
-- Listing sorting by featured order, price, and property size.
+- Listing sorting by featured order, price (sale and rental listings stay in separate groups), and property size.
 - Interactive property image gallery with previous/next controls and thumbnails.
 - Contact form modal with demo success state.
 - Reduced-motion support for accessibility.
@@ -49,7 +49,8 @@ Footer items without supplied destination pages are intentionally displayed as n
 1. Download or clone the project.
 2. Open `index.html` in a browser to preview it locally.
 3. No build step or package manager is required.
-4. To deploy on GitHub Pages, push the project to a repository and enable **Settings → Pages → Deploy from a branch**, using the branch containing `index.html` as the source.
+4. For a local development server, use VS Code Live Server or run `python -m http.server 8000` from the project folder, then open `http://localhost:8000`.
+5. To deploy on GitHub Pages, push the project to a repository and enable **Settings → Pages → Deploy from a branch**, using the branch containing `index.html` as the source.
 
 ## Customizing the primary colors
 
@@ -102,7 +103,7 @@ data-rooms="3"
 data-size="2140"
 ```
 
-The function then hides non-matching cards and updates the visible result count. It also handles sorting.
+The function then hides non-matching cards and updates the visible result count. It validates the minimum/maximum price range and handles sorting. Sale and rental cards remain in separate groups during price sorting because purchase prices and monthly rents are not directly comparable.
 
 ### `initFilterDrawer()`
 
