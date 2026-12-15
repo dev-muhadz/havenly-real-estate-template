@@ -28,12 +28,15 @@ realestate-directory-template/
 ├── listings.html
 ├── property-single.html
 ├── README.md
+├── robots.txt
+├── sitemap.xml
 ├── css/
 │   └── styles.css
 ├── js/
 │   └── main.js
 └── images/
-    └── README.md
+    ├── README.md
+    └── favicon.svg
 ```
 
 The demo uses publicly available Unsplash-hosted stock photography so the template works immediately without bundling large image files. The `images/` folder is reserved for buyers who want to self-host their own optimized images.
@@ -51,6 +54,10 @@ Footer items without supplied destination pages are intentionally displayed as n
 3. No build step or package manager is required.
 4. For a local development server, use VS Code Live Server or run `python -m http.server 8000` from the project folder, then open `http://localhost:8000`.
 5. To deploy on GitHub Pages, push the project to a repository and enable **Settings → Pages → Deploy from a branch**, using the branch containing `index.html` as the source.
+
+## SEO and deployment URLs
+
+Each HTML page includes a page-specific title, description, canonical URL, Open Graph metadata, and Twitter card metadata. The root `robots.txt` and `sitemap.xml` files also reference the demo GitHub Pages address. Before publishing under your own GitHub Pages URL or custom domain, update the canonical and social URLs in all three HTML files and replace the site address in `robots.txt` and `sitemap.xml`. The favicon is `images/favicon.svg`.
 
 ## Customizing the primary colors
 
@@ -199,7 +206,7 @@ See `images/README.md` for the asset replacement notes.
 - Semantic page landmarks are used throughout.
 - Interactive controls have accessible labels.
 - The mobile menu exposes `aria-expanded`.
-- The gallery exposes current-image state.
+- The gallery thumbnails use labelled buttons and expose the selected-image state.
 - The modal supports Escape-to-close and focus return.
 - `prefers-reduced-motion` is respected.
 - Images have descriptive alternative text where they convey content.
