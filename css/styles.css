@@ -128,7 +128,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 /* ============================================================
    4. HEADER AND NAVIGATION
    ============================================================ */
-.site-header { position: relative; z-index: 50; background: rgba(247,247,243,0.96); border-bottom: 1px solid var(--color-line); backdrop-filter: blur(12px); }
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(247,247,243,0.96); border-bottom: 1px solid var(--color-line); backdrop-filter: blur(12px); }
 .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 1.05rem; font-weight: 900; letter-spacing: -0.03em; }
 .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--color-dark); color: var(--color-accent); font-family: var(--font-display); font-size: 1.05rem; }
