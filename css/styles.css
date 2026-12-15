@@ -23,7 +23,7 @@
 :root {
   --color-ink: #18201d;
   --color-ink-soft: #48524e;
-  --color-muted: #78827e;
+  --color-muted: #5f6964;
   --color-paper: #f7f7f3;
   --color-white: #ffffff;
   --color-dark: #1d2924;
@@ -207,7 +207,7 @@ label, legend { font-size: 0.78rem; font-weight: 800; }
 .cta-section { padding-block: 2rem 4rem; background: var(--color-paper); }
 .cta-card { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; padding: 2rem; border-radius: var(--radius-lg); background: var(--color-accent); }
 .cta-card h2 { margin: 0; max-width: 650px; font-size: clamp(2rem, 5vw, 3.5rem); }
-.cta-card .eyebrow { color: #59672b; }
+.cta-card .eyebrow { color: #43511f; }
 
 /* ============================================================
    7. LISTINGS PAGE
@@ -320,8 +320,12 @@ label, legend { font-size: 0.78rem; font-weight: 800; }
 .footer-brand { margin-bottom: 1rem; }
 .footer-grid > div:first-child p { max-width: 360px; color: #9eaaa4; font-size: 0.82rem; }
 .footer-grid h2 { margin-bottom: 0.8rem; color: #9eaaa4; font-family: var(--font-body); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-.footer-grid a:not(.brand) { display: block; width: fit-content; margin-bottom: 0.5rem; color: #e4e9e6; font-size: 0.8rem; }
+.footer-grid a:not(.brand), .footer-link-placeholder { display: block; width: fit-content; margin-bottom: 0.5rem; color: #e4e9e6; font-size: 0.8rem; }
+.footer-link-placeholder { cursor: default; }
 .footer-grid a:not(.brand):hover { color: var(--color-accent); }
+.demo-content-note { margin: 0; padding: 0.8rem 0; color: var(--color-muted); font-size: 0.78rem; text-align: center; }
+.listings-demo-note { margin: 0 0 1.25rem; padding: 0; text-align: left; }
+.demo-profile-note { margin: 0.6rem 0 1rem; padding: 0.65rem; border-radius: var(--radius-sm); background: #eef0e8; color: var(--color-ink-soft); font-size: 0.72rem; }
 .footer-bottom { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #2d3732; color: #7e8984; font-size: 0.68rem; }
 
 /* ============================================================
