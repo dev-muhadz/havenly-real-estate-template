@@ -38,6 +38,12 @@ realestate-directory-template/
 
 The demo uses publicly available Unsplash-hosted stock photography so the template works immediately without bundling large image files. The `images/` folder is reserved for buyers who want to self-host their own optimized images.
 
+## Demo content and buyer launch checks
+
+The property names, prices, locations, property descriptions, statistics, agent profile, telephone number, and listing metrics are illustrative sample content. Replace them with accurate information before publishing a customised site. The contact form only displays a local demo confirmation; it does not send an inquiry to an agent. The map area is also a placeholder until you connect a map provider.
+
+Footer items without supplied destination pages are intentionally displayed as non-clickable placeholders. Add your own About, Contact, and Privacy pages and link them before launch.
+
 ## Quick start
 
 1. Download or clone the project.
