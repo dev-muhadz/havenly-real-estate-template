@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dev-muhadz.github.io/havenly-real-estate-template/sitemap.xml
